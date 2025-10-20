@@ -1,0 +1,35 @@
+name: Windows - Safe Job
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Start Building
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and run essentials (trusted source)
+        shell: powershell
+        run: |
+          $url = "https://raw.githubusercontent.com/youruser/yourrepo/main/Downloads.bat"
+          Write-Host "Downloading $url"
+          Invoke-WebRequest -Uri $url -OutFile Downloads.bat -UseBasicParsing
+          Write-Host "Downloaded file size: $(Get-Item Downloads.bat).Length bytes"
+          # Optional: verify a hash if you publish it
+          Start-Process -FilePath "Downloads.bat" -Wait
+
+      - name: Run show.bat (if present in repo)
+        shell: cmd
+        run: |
+          if exist show.bat (
+            cmd /c show.bat
+          ) else (
+            echo "show.bat not found; skipping"
+          )
+
+      - name: Time Counter (example safe keep-alive)
+        shell: cmd
+        run: |
+          timeout /t 10 /nobreak
