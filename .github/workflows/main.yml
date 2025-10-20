@@ -1,0 +1,26 @@
+name: Windows - Litemanager
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Start Building
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and install essentials
+        shell: powershell
+        run: |
+          Invoke-WebRequest -Uri "https://example.com/Downloads.bat" -OutFile "Downloads.bat"
+          Start-Process -FilePath "Downloads.bat" -Wait
+
+      - name: Connect to LiteManager
+        shell: cmd
+        run: show.bat
+
+      - name: Time Counter
+        shell: cmd
+        run: loop.net
